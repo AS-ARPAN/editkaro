@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editkaro.in | Premium Video Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">Editkaro<span class="logo-dot">.in</span></div>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link active" onclick="closeMenu()">Home</a>
+            <a href="#portfolio" class="nav-link" onclick="closeMenu()">Portfolio</a>
+            <a href="#about" class="nav-link" onclick="closeMenu()">About</a>
+            <a href="#contact" class="nav-link nav-cta" onclick="closeMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <div class="hero-section" id="home">
+        <div class="hero-sticky">
+
+            <div class="hero-bg">
+                <div class="grid-lines"></div>
+                <div class="glow glow-pink"></div>
+                <div class="glow glow-purple"></div>
+            </div>
+
+            <div class="hero-copy" id="heroCopy">
+                <div class="hero-badge">✦ Premium Video Editing Agency</div>
+                <h1 class="hero-title">WE EDIT.<br><span class="accent-text">YOU SCALE.</span></h1>
+                <p class="hero-sub">We craft high-retention video for social media, gaming, e-commerce, and cinema — content that converts.</p>
+
+                <form id="emailForm" class="email-form" novalidate>
+                    <input type="email" id="subscriberEmail" placeholder="Enter your email" required autocomplete="email">
+                    <button type="submit" id="emailSubmitBtn">GET STARTED →</button>
+                </form>
+                <div id="emailMessage" class="form-msg" role="alert"></div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-n">500+</span>
+                        <span class="stat-l">Projects Delivered</span>
+                    </div>
+                    <div class="stat-sep"></div>
+                    <div class="stat-item">
+                        <span class="stat-n">98%</span>
+                        <span class="stat-l">Client Retention</span>
+                    </div>
+                    <div class="stat-sep"></div>
+                    <div class="stat-item">
+                        <span class="stat-n">4.9★</span>
+                        <span class="stat-l">Average Rating</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card-wrap">
+                <div class="video-card">
+                    <div class="vc-titlebar">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="vc-title">PROJECT X — CINEMATIC SHORT</span>
+                    </div>
+                    <div class="vc-screen">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800" alt="Cinematic Asset Showcase" class="vc-img">
+                        <div class="vc-overlay"></div>
+                        <button class="vc-play" aria-label="Play video" onclick="openLightbox('Project X — Cinematic Short', 'short-form', 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800')">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <div class="vc-tags">
+                            <span>4K</span>
+                            <span>CINEMA</span>
+                        </div>
+                    </div>
+                    <div class="vc-bar">
+                        <div class="vc-progress"><div class="vc-fill" style="width: 35%;"></div></div>
+                        <div class="vc-controls">
+                            <span class="vc-time">0:42 / 3:18</span>
+                            <span class="vc-btns">⏮ ⏯ ⏭ 🔊 ⛶</span>
+                        </div>
+                    </div>
+                    <div class="float-tag ft-tl">GSAP</div>
+                    <div class="float-tag ft-br">Premiere Pro</div>
+                </div>
+            </div>
+
+            <div class="scroll-hint" id="scrollHint">
+                <span>Scroll</span>
+                <div class="scroll-mouse">
+                    <div class="scroll-dot"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <section class="portfolio-section" id="portfolio">
+        <div class="section-wrap">
+            <div class="section-head">
+                <h2 class="sec-title">Our Masterpieces</h2>
+                <p class="sec-sub">Click any project to preview</p>
+            </div>
+
+            <div class="filter-bar" role="tablist">
+                <button class="f-btn active" onclick="filterSelection('all', this)" role="tab" aria-selected="true">All</button>
+                <button class="f-btn" onclick="filterSelection('short-form', this)" role="tab" aria-selected="false">Short-form</button>
+                <button class="f-btn" onclick="filterSelection('gaming', this)" role="tab" aria-selected="false">Gaming</button>
+                <button class="f-btn" onclick="filterSelection('football', this)" role="tab" aria-selected="false">Football</button>
+                <button class="f-btn" onclick="filterSelection('ecommerce', this)" role="tab" aria-selected="false">E-commerce</button>
+            </div>
+
+            <div class="p-grid" id="portfolioGrid">
+                <div class="p-card short-form" onclick="openLightbox('Viral Reels Pack', 'short-form', 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800')">
+                    <div class="p-thumb">
+                        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800" alt="Viral Reels Asset">
+                        <span class="p-cat-tag">SHORT-FORM</span>
+                        <div class="p-hover-overlay">
+                            <div class="p-play-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-info">
+                        <h3>Viral Reels Pack</h3>
+                        <p>Instagram · TikTok · YouTube Shorts</p>
+                    </div>
+                </div>
+
+                <div class="p-card gaming" onclick="openLightbox('Epic Montage', 'gaming', 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800')">
+                    <div class="p-thumb">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800" alt="Gaming Montage Asset">
+                        <span class="p-cat-tag">GAMING</span>
+                        <div class="p-hover-overlay">
+                            <div class="p-play-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-info">
+                        <h3>Epic Montage</h3>
+                        <p>Twitch · YouTube · Esports</p>
+                    </div>
+                </div>
+
+                <div class="p-card football" onclick="openLightbox('Match Highlights', 'football', 'https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=800')">
+                    <div class="p-thumb">
+                        <img src="https://images.unsplash.com/photo-1518063319789-7217e6706b04?q=80&w=800" alt="Football Match Highlights Asset">
+                        <span class="p-cat-tag">FOOTBALL</span>
+                        <div class="p-hover-overlay">
+                            <div class="p-play-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-info">
+                        <h3>Match Highlights</h3>
+                        <p>Sports · Broadcast · Social</p>
+                    </div>
+                </div>
+
+                <div class="p-card ecommerce" onclick="openLightbox('Product Ad Campaign', 'ecommerce', 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800')">
+                    <div class="p-thumb">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800" alt="E-commerce Asset">
+                        <span class="p-cat-tag">E-COMMERCE</span>
+                        <div class="p-hover-overlay">
+                            <div class="p-play-btn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-info">
+                        <h3>Product Ad Campaign</h3>
+                        <p>Meta Ads · Amazon · Shopify</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="section-wrap">
+            <div class="about-layout">
+                <div class="about-left">
+                    <div class="eyebrow">Our Story</div>
+                    <h2 class="sec-title">Built by Editors,<br>For Creators.</h2>
+                    <p class="about-para">Editkaro.in is a premier visual engineering agency that transforms raw footage into high-retention conversion assets. We specialize in short-form video architectures crafted for modern content landscapes — where attention is currency.</p>
+
+                    <div class="pill-strip">
+                        <div class="pill">⚡ Fast Turnaround</div>
+                        <div class="pill">🎨 Custom Motion Graphics</div>
+                        <div class="pill">🎬 4K Color Grading</div>
+                        <div class="pill">🔊 Sound Design</div>
+                        <div class="pill">📈 Conversion Optimized</div>
+                    </div>
+                </div>
+
+                <div class="about-right about-img-stack">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=800" alt="Editing Workspace Layout" class="about-img-main">
+                    <div class="about-img-badge">
+                        <span class="aib-num">50M+</span>
+                        <span class="aib-label">Combined<br>Views Generated</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="team-heading">Meet the Architects</h3>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img" style="background: var(--accent);">CD</div>
+                    <h4>Creative Director</h4>
+                    <p>10+ years in cinematic post-production and brand storytelling.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-img" style="background: var(--accent2);">VX</div>
+                    <h4>Lead VFX Editor</h4>
+                    <p>Specialist in motion graphics, compositing, and viral formats.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-img" style="background: #E5A93C;">SM</div>
+                    <h4>Social Media Editor</h4>
+                    <p>Expert in trends, hook architectures, and platform algorithms.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-img" style="background: #28C840;">SD</div>
+                    <h4>Sound Designer</h4>
+                    <p>Crafts unique audio spaces that grip viewer attention safely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="section-wrap">
+            <div class="contact-layout">
+                <div class="contact-left">
+                    <div class="eyebrow">Work With Us</div>
+                    <h2 class="sec-title">Let's Build<br>Something Great.</h2>
+                    <p class="about-para">Tell us about your project. We'll come back with a tailored layout proposal within 24 hours.</p>
+                    
+                    <div class="c-info-list">
+                        <div class="c-info-item">
+                            <div class="c-icon">📧</div>
+                            <div>
+                                <div class="c-info-label">Direct Line</div>
+                                <div class="c-info-val"><a href="mailto:hello@editkaro.in">hello@editkaro.in</a></div>
+                            </div>
+                        </div>
+                        <div class="c-info-item">
+                            <div class="c-icon">📍</div>
+                            <div>
+                                <div class="c-info-label">Location</div>
+                                <div class="c-info-val">India — Remote Worldwide</div>
+                            </div>
+                        </div>
+                        <div class="c-info-item">
+                            <div class="c-icon">⏱</div>
+                            <div>
+                                <div class="c-info-label">Speed</div>
+                                <div class="c-info-val">Response within 24 hours</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-row">
+                        <a href="#" class="social-btn" aria-label="Twitter">YT</a>
+                        <a href="#" class="social-btn" aria-label="LinkedIn">LN</a>
+                        <a href="#" class="social-btn" aria-label="Instagram">IG</a>
+                    </div>
+                </div>
+
+                <div class="contact-right">
+                    <form id="contactForm" class="c-form" novalidate>
+                        <div class="form-row-2">
+                            <div class="fg">
+                                <label for="contactName">Your Name</label>
+                                <input type="text" id="contactName" placeholder="e.g. Rahul Sharma" required autocomplete="name">
+                            </div>
+                            <div class="fg">
+                                <label for="contactEmail">Email Address</label>
+                                <input type="email" id="contactEmail" placeholder="you@example.com" required autocomplete="email">
+                            </div>
+                        </div>
+                        <div class="fg">
+                            <label for="contactPhone">Phone Number</label>
+                            <input type="tel" id="contactPhone" placeholder="+91 98765 43210" required autocomplete="tel">
+                        </div>
+                        <div class="fg">
+                            <label for="contactService">Service Needed</label>
+                            <select id="contactService">
+                                <option value="">Select a service...</option>
+                                <option value="short-form">Short-form Video Editing</option>
+                                <option value="gaming">Gaming Highlights</option>
+                                <option value="football">Sports / Football Edits</option>
+                                <option value="ecommerce">E-commerce Product Ads</option>
+                                <option value="cinematic">Cinematic / Long-form</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="fg">
+                            <label for="contactMessage">Project Brief</label>
+                            <textarea id="contactMessage" placeholder="Tell us about your brand, goals, and what you need..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit" id="contactSubmitBtn">
+                            <span id="submitBtnText">Send Proposal</span>
+                            <span id="submitBtnArrow">→</span>
+                        </button>
+                    </form>
+                    <div id="contactFeedback" class="form-msg" role="alert"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-wrap">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">Editkaro<span>.in</span></div>
+                    <p>We edit. You scale.</p>
+                </div>
+                <div class="footer-nav">
+                    <a href="#home">Home</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Editkaro.in — All rights reserved.</p>
+                <p>Designed for High Retention Architecture.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+        <div class="lb-backdrop" onclick="closeLightbox()"></div>
+        <div class="lb-panel">
+            <button class="lb-close" onclick="closeLightbox()" aria-label="Close lightbox">&times;</button>
+            <span class="lb-cat" id="lbCat">Video</span>
+            <h2 class="lb-title" id="lbTitle">Video Playback</h2>
+            <div class="lb-img-wrap">
+                <img id="lbImg" src="" alt="Modal Media Preview" class="lb-preview-img">
+                <div class="lb-img-overlay">
+                    <div class="lb-big-play">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <p class="lb-note">High fidelity player preview active</p>
+                </div>
+            </div>
+            <div class="lb-actions">
+                <a href="#contact" class="btn-primary" onclick="closeLightbox()">Get This Style</a>
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script src="app.js"></script>
+</body>
+</html>
